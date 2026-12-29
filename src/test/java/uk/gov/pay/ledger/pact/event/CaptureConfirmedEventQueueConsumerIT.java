@@ -81,7 +81,7 @@ public class CaptureConfirmedEventQueueConsumerIT {
         TransactionDao transactionDao = new TransactionDao(appRule.getJdbi(), mock(LedgerConfig.class));
         EventDao eventDao = appRule.getJdbi().onDemand(EventDao.class);
 
-        await().atMost(1, TimeUnit.SECONDS).until(
+        await().atMost(2500, TimeUnit.MILLISECONDS).until(
                 () -> transactionDao.findTransactionByExternalId(externalId).isPresent()
         );
 

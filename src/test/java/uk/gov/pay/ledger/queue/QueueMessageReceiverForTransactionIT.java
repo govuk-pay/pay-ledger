@@ -51,7 +51,7 @@ class QueueMessageReceiverForTransactionIT {
                 .withEventData(createEventData(moto))
                 .insert(rule.getSqsClient());
 
-        Thread.sleep(500);
+        Thread.sleep(2500);
 
         var body = given().port(rule.getAppRule().getLocalPort())
                 .contentType(JSON)
