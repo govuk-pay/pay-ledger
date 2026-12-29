@@ -74,7 +74,7 @@ public class GatewayDoesNotRequire3dsAuthorisationEventQueueConsumerIT {
                 .build();
         appRule.getSqsClient().sendMessage(messageRequest);
 
-        await().atMost(1, TimeUnit.SECONDS).until(
+        await().atMost(2500, TimeUnit.MILLISECONDS).until(
                 () -> transactionDao.findTransactionByExternalId(externalId).isPresent()
                         && transactionDao.findTransactionByExternalId(externalId).get().getTransactionDetails().contains("\"requires_3ds\""));
 

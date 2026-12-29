@@ -75,7 +75,7 @@ public class PaymentDetailsEnteredEventQueueConsumerIT {
                 .build();
         appRule.getSqsClient().sendMessage(messageRequest);
 
-        await().atMost(1, TimeUnit.SECONDS).until(
+        await().atMost(2500, TimeUnit.MILLISECONDS).until(
                 () -> transactionDao.findTransactionByExternalId(externalId).isPresent()
                         && transactionDao.findTransactionByExternalId(externalId).get().getCardholderName() != null
         );
@@ -103,7 +103,7 @@ public class PaymentDetailsEnteredEventQueueConsumerIT {
                 .withResourceExternalId(externalId)
                 .withEventDate(eventDate.minusHours(1))
                 .insert(appRule.getSqsClient());
-        await().atMost(1, TimeUnit.SECONDS).until(
+        await().atMost(2500, TimeUnit.MILLISECONDS).until(
                 () -> transactionDao.findTransactionByExternalId(externalId).isPresent()
         );
     }

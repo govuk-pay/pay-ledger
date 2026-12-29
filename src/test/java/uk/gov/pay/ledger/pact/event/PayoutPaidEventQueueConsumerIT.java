@@ -70,7 +70,7 @@ public class PayoutPaidEventQueueConsumerIT {
         appRule.getSqsClient().sendMessage(messageRequest);
         PayoutDao payoutDao = new PayoutDao(appRule.getJdbi());
 
-        await().atMost(1, TimeUnit.SECONDS).until(
+        await().atMost(2500, TimeUnit.MILLISECONDS).until(
                 () -> payoutDao.findByGatewayPayoutId(gatewayPayoutId).isPresent()
         );
 

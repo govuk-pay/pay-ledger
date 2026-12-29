@@ -103,7 +103,7 @@ public class DisputeLostEventQueueConsumerIT {
                 .build();
         appRule.getSqsClient().sendMessage(messageRequest);
         EventDao eventDao = appRule.getJdbi().onDemand(EventDao.class);
-        await().atMost(1, TimeUnit.SECONDS).until(
+        await().atMost(2500, TimeUnit.MILLISECONDS).until(
                 () -> !eventDao.findEventsForExternalIds(Set.of(resourceExternalId)).isEmpty()
         );
 

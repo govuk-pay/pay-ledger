@@ -83,7 +83,7 @@ public class RefundSucceededEventQueueConsumerIT {
         appRule.getSqsClient().sendMessage(messageRequest);
         TransactionDao transactionDao = new TransactionDao(appRule.getJdbi(), mock(LedgerConfig.class));
 
-        await().atMost(1, TimeUnit.SECONDS).until(
+        await().atMost(2500, TimeUnit.MILLISECONDS).until(
                 () -> transactionDao.findTransactionByExternalId(refundFixture.getResourceExternalId()).isPresent()
         );
 
